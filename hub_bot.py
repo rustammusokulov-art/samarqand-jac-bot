@@ -14,21 +14,21 @@ dp = Dispatcher()
 
 def keyboard():
     return InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="ХАБни очиш · Kirill", url=HUB+"?lang=cyrl")],
+        [InlineKeyboardButton(text="HABni ochish · Kirill", url=HUB+"?lang=cyrl")],
         [InlineKeyboardButton(text="HABni ochish · Lotin", url=HUB+"?lang=latn")],
-        [InlineKeyboardButton(text="Каналга обуна бўлиш", url="https://t.me/rustam_ai_uz")],
-        [InlineKeyboardButton(text="Обунани текшириш", callback_data="check_membership")],
+        [InlineKeyboardButton(text="Kanalga obuna bo‘lish", url="https://t.me/rustam_ai_uz")],
+        [InlineKeyboardButton(text="Obunani tekshirish", callback_data="check_membership")],
     ])
 
 @dp.message(CommandStart())
 @dp.message(Command("hub"))
 async def welcome(message):
     await message.answer(
-        "Рустам | Сунъий интеллект ХАБ\n\n"
-        "Бизнес учун тайёр промптлар ва амалий намуналар — кирилл ва лотинда.\n\n"
-        "1. @rustam_ai_uz каналига обуна бўлинг.\n"
-        "2. ХАБни очинг ва Telegram орқали киринг.\n"
-        "3. Тўпламни танланг ва материалларни олинг.",
+        "Rustam | Sun’iy intellekt HAB\n\n"
+        "Biznes uchun tayyor promptlar va amaliy namunalar — Kirill va lotinda.\n\n"
+        "1. @rustam_ai_uz kanaliga obuna bo‘ling.\n"
+        "2. HABni oching va Telegram orqali kiring.\n"
+        "3. To‘plamni tanlang va materiallarni oling.",
         reply_markup=keyboard())
 
 @dp.callback_query(F.data == "check_membership")
@@ -37,10 +37,10 @@ async def check(query, bot: Bot):
         m = await bot.get_chat_member(CHANNEL, query.from_user.id)
         active = m.status in ("creator", "administrator", "member") or (
             m.status == "restricted" and getattr(m, "is_member", False))
-        await query.answer("Обуна тасдиқланди. ХАБни очинг." if active else
-                           "Аввал каналга обуна бўлинг.", show_alert=True)
+        await query.answer("Obuna tasdiqlandi. HABni oching." if active else
+                           "Avval kanalga obuna bo‘ling.", show_alert=True)
     except Exception:
-        await query.answer("Текшириш ҳозирча амалга ошмади. Кейинроқ урининг.", show_alert=True)
+        await query.answer("Tekshirish hozircha amalga oshmadi. Keyinroq urining.", show_alert=True)
 
 @dp.message()
 async def other(message):
@@ -52,10 +52,10 @@ async def health(request):
 async def main():
     logging.basicConfig(level=logging.INFO)
     bot = Bot(TOKEN)
-    await bot.set_my_name(name="Рустам | Сунъий интеллект ХАБ")
-    await bot.set_my_short_description(short_description="Бизнес учун промптлар ва амалий намуналар. Кирилл ва лотинда. @rustam_ai_uz")
-    await bot.set_my_description(description="Бизнесингизда сунъий интеллектдан фойдаланиш учун тайёр промптлар, мисоллар ва қадамма-қадам қўлланмалар.\n\nМатериаллар @rustam_ai_uz канали обуначилари учун. ХАБга Telegram орқали киринг.\n\nКирилл ва лотин ёзувида.")
-    await bot.set_my_commands([BotCommand(command="start", description="ХАБни очиш"), BotCommand(command="hub", description="Промптлар ва намуналар")])
+    await bot.set_my_name(name="Rustam | Sun’iy intellekt HAB")
+    await bot.set_my_short_description(short_description="Biznes uchun promptlar va amaliy namunalar. Kirill va lotinda. @rustam_ai_uz")
+    await bot.set_my_description(description="Biznesingizda sun’iy intellektdan foydalanish uchun tayyor promptlar, misollar va qadamma-qadam qo‘llanmalar.\n\nMateriallar @rustam_ai_uz kanali obunachilari uchun. HABga Telegram orqali kiring.\n\nKirill va lotin yozuvida.")
+    await bot.set_my_commands([BotCommand(command="start", description="HABni ochish"), BotCommand(command="hub", description="Promptlar va namunalar")])
     app = web.Application()
     app.router.add_get("/", health)
     runner = web.AppRunner(app)
