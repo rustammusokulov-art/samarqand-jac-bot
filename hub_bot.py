@@ -8,7 +8,7 @@ from aiogram.filters import CommandStart, Command
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton, BotCommand
 
 TOKEN = os.environ["BOT_TOKEN"]
-HUB = "https://rustam-ai-uz.rustam-musok-4598.chatgpt.site/hub"
+HUB = "https://ishla-ai.uz/hub"
 CHANNEL = "@rustam_ai_uz"
 dp = Dispatcher()
 
